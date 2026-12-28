@@ -3,8 +3,12 @@ import React, { useState, useEffect } from 'react';
 const navLinks = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#historia', label: 'Historia' },
+  { href: '#gastronomia', label: 'Gastronomía' },
+  { href: '#ubicacion', label: 'Ubicación' },
   { href: '#galeria', label: 'Galería' },
   { href: '#videos', label: 'Videos' },
+  { href: '#testimonios', label: 'Testimonios' },
+  { href: '#faq', label: 'FAQ' },
   { href: '#contacto', label: 'Contacto' },
 ];
 
@@ -31,7 +35,7 @@ const Header = () => {
         <a href="#inicio" className="text-zinc-900 font-semibold tracking-wide text-lg focus:outline-none focus:underline">
           Hacienda La Koya
         </a>
-        <nav className="hidden md:flex space-x-6" aria-label="Navegación principal">
+        <nav className="hidden lg:flex space-x-5" aria-label="Navegación principal">
           {navLinks.map(({ href, label }) => (
             <a
               key={href}
@@ -43,7 +47,7 @@ const Header = () => {
           ))}
         </nav>
         <button
-          className="md:hidden w-11 h-11 shrink-0 inline-flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 rounded"
+          className="lg:hidden w-11 h-11 shrink-0 inline-flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 rounded"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="menu-movil"
@@ -56,7 +60,7 @@ const Header = () => {
       </div>
       <nav
         id="menu-movil"
-        className={`md:hidden border-t border-zinc-100 bg-white transition-all duration-300 ${open ? 'block' : 'hidden'}`}
+        className={`lg:hidden border-t border-zinc-100 bg-white transition-all duration-300 ${open ? 'block' : 'hidden'}`}
         aria-label="Navegación móvil"
       >
         {navLinks.map(({ href, label }) => (

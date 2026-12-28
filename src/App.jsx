@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import {
@@ -45,30 +45,32 @@ const testimonials = [
 ];
 
 const galleryImages = [
-  { id: 1, src: 'img/streetview_large.jpg', small: 'img/streetview_small.jpg', alt: 'Hacienda La Koya - Vista principal', category: 'Paisaje' },
-  { id: 2, src: 'img/streetview6_large.jpg', small: 'img/streetview6_small.jpg', alt: 'Hacienda La Koya - Sexta vista', category: 'Paisaje' },
-  { id: 3, src: 'img/streetview2_large.jpg', small: 'img/streetview2_small.jpg', alt: 'Hacienda La Koya - Vista alternativa', category: 'Paisaje' },
-  { id: 4, src: 'img/streetview3_large.jpg', small: 'img/streetview3_small.jpg', alt: 'Hacienda La Koya - Tercera vista', category: 'Naturaleza' },
-  { id: 5, src: 'img/streetview4_large.jpg', small: 'img/streetview4_small.jpg', alt: 'Hacienda La Koya - Cuarta vista', category: 'Naturaleza' },
-  { id: 6, src: 'img/streetview5_large.jpg', small: 'img/streetview5_small.jpg', alt: 'Hacienda La Koya - Quinta vista', category: 'Naturaleza' },
-  { id: 7, src: 'img/video1.jpg', small: 'img/video1.jpg', alt: 'Hacienda La Koya - Galería video 1', category: 'Actividades' },
-  { id: 8, src: 'img/video2.jpg', small: 'img/video2.jpg', alt: 'Hacienda La Koya - Galería video 2', category: 'Actividades' },
+  { id: 1, src: 'img/streetview_large.jpg', small: 'img/streetview_small.jpg', alt: 'Formaciones rocosas rojizas de Hacienda La Koya bajo un cielo azul', category: 'Paisaje' },
+  { id: 2, src: 'img/streetview6_large.jpg', small: 'img/streetview6_small.jpg', alt: 'Paisaje rural con vegetación nativa en Hacienda La Koya', category: 'Paisaje' },
+  { id: 3, src: 'img/streetview2_large.jpg', small: 'img/streetview2_small.jpg', alt: 'Vista alternativa de los cerros y quebradas de la hacienda', category: 'Paisaje' },
+  { id: 4, src: 'img/streetview3_large.jpg', small: 'img/streetview3_small.jpg', alt: 'Flora y rocas del entorno natural de Hacienda La Koya', category: 'Naturaleza' },
+  { id: 5, src: 'img/streetview4_large.jpg', small: 'img/streetview4_small.jpg', alt: 'Panorámica del paisaje serrano de la propiedad', category: 'Naturaleza' },
+  { id: 6, src: 'img/streetview5_large.jpg', small: 'img/streetview5_small.jpg', alt: 'Vegetación y senderos naturales de Hacienda La Koya', category: 'Naturaleza' },
+  { id: 7, src: 'img/video1.jpg', small: 'img/video1.jpg', alt: 'Escena del video de presentación de Hacienda La Koya', category: 'Actividades' },
+  { id: 8, src: 'img/video2.jpg', small: 'img/video2.jpg', alt: 'Escena del segundo video de Hacienda La Koya', category: 'Actividades' },
 ];
 
 function FaqItem({ q, a }) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
   return (
     <div className="border border-zinc-200">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between px-6 py-4 text-left text-sm text-zinc-700 hover:bg-zinc-50 transition-colors"
         aria-expanded={open}
+        aria-controls={panelId}
       >
         <span>{q}</span>
-        <FaChevronDown className={`text-zinc-400 transition-transform duration-300 shrink-0 ml-4 ${open ? 'rotate-180' : ''}`} />
+        <FaChevronDown className={`text-zinc-500 transition-transform duration-300 shrink-0 ml-4 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="px-6 pb-4 text-sm text-zinc-500 leading-relaxed">
+        <div id={panelId} role="region" className="px-6 pb-4 text-sm text-zinc-500 leading-relaxed">
           {a}
         </div>
       )}
@@ -76,8 +78,53 @@ function FaqItem({ q, a }) {
   );
 }
 
+function YouTubeFacade({ videoId, title, thumbnail }) {
+  const [loaded, setLoaded] = useState(false);
+  if (loaded) {
+    return (
+      <iframe
+        width="100%"
+        height="100%"
+        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        title={title}
+        frameBorder="0"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      ></iframe>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => setLoaded(true)}
+      aria-label={`Reproducir video: ${title}`}
+      className="relative block w-full h-full group"
+    >
+      <img src={thumbnail} alt="" loading="lazy" className="w-full h-full object-cover" />
+      <span className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/45 transition-colors">
+        <span className="w-16 h-16 rounded-full bg-black/70 text-white flex items-center justify-center" aria-hidden="true">
+          <FaYoutube className="text-3xl" />
+        </span>
+      </span>
+    </button>
+  );
+}
+
 function App() {
   const [galleryFilter, setGalleryFilter] = useState('Todos');
+  const [lightboxImage, setLightboxImage] = useState(null);
+
+  useEffect(() => {
+    if (!lightboxImage) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setLightboxImage(null); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [lightboxImage]);
   const categories = ['Todos', ...new Set(galleryImages.map((img) => img.category))];
   const filteredImages = galleryFilter === 'Todos' ? galleryImages : galleryImages.filter((img) => img.category === galleryFilter);
 
@@ -126,7 +173,7 @@ function App() {
         {/* Hero */}
         <section
           id="inicio"
-          className="relative text-white py-40 bg-cover bg-center"
+          className="relative text-white py-24 md:py-40 bg-cover bg-center"
           style={{ backgroundImage: `url('img/streetview_large.jpg')` }}
         >
           <div className="absolute inset-0 bg-black/50"></div>
@@ -139,13 +186,13 @@ function App() {
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <a
                 href="#ubicacion"
-                className="border border-white/70 text-white px-8 py-2.5 text-sm hover:bg-white hover:text-zinc-900 transition-colors"
+                className="border border-white/70 text-white px-8 py-2.5 min-h-11 inline-flex items-center justify-center text-sm hover:bg-white hover:text-zinc-900 transition-colors"
               >
                 Ver Ubicación
               </a>
               <a
                 href="#videos"
-                className="border border-white/30 text-zinc-300 px-8 py-2.5 text-sm hover:border-white/70 hover:text-white transition-colors"
+                className="border border-white/30 text-zinc-300 px-8 py-2.5 min-h-11 inline-flex items-center justify-center text-sm hover:border-white/70 hover:text-white transition-colors"
               >
                 Ver Videos
               </a>
@@ -157,7 +204,7 @@ function App() {
         <section id="historia" className="py-20 bg-white">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Nuestra Historia</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Más de 40 años de tradición</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Más de 40 años de tradición</p>
             <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
               <div>
                 <FaHistory className="text-4xl text-zinc-300 mb-6" />
@@ -187,7 +234,7 @@ function App() {
         <section id="gastronomia" className="py-20 bg-zinc-50">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Gastronomía</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Sabores auténticos de la hacienda</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Sabores auténticos de la hacienda</p>
             <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               <div className="p-6">
                 <FaUtensils className="text-3xl text-zinc-300 mx-auto mb-4" />
@@ -218,7 +265,7 @@ function App() {
         <section id="ubicacion" className="py-20 bg-white">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Ubicación</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Dónde encontrarnos</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Dónde encontrarnos</p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <p className="text-zinc-600 mb-8 leading-relaxed">
@@ -226,16 +273,16 @@ function App() {
                   rodeado de paisajes impresionantes y tranquilo ambiente rural.
                 </p>
                 <div className="border border-zinc-200 p-6">
-                  <p className="text-xs uppercase tracking-widest text-zinc-400 mb-4">Dirección</p>
+                  <p className="text-xs uppercase tracking-widest text-zinc-500 mb-4">Dirección</p>
                   <p className="text-zinc-600 mb-6 flex items-center gap-2">
-                    <FaMapMarkerAlt className="text-zinc-400 shrink-0" />
+                    <FaMapMarkerAlt className="text-zinc-500 shrink-0" />
                     Hacienda La Koya, Bolivia
                   </p>
                   <a
                     href="https://www.google.com/maps/place/Hacienda+la+koya/@-21.3394456,-65.933347,1030m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9400cd96fad445b1:0x8d50a9b480555944!8m2!3d-21.3394507!4d-65.9284761!16s%2Fg%2F11q41pvzz0?entry=ttu&g_ep=EgoyMDI2MDMyMy4xIKXMDSoASAFQAw%3D%3D"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block border border-zinc-800 text-zinc-800 px-6 py-2 text-sm hover:bg-zinc-800 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-11 border border-zinc-800 text-zinc-800 px-6 py-2 text-sm hover:bg-zinc-800 hover:text-white transition-colors"
                   >
                     Abrir en Google Maps
                   </a>
@@ -261,29 +308,13 @@ function App() {
         <section id="videos" className="py-20 bg-zinc-50">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Videos</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Descubre la hacienda</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Descubre la hacienda</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="aspect-video overflow-hidden">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src="https://www.youtube.com/embed/xhkvpKPznlc"
-                  title="Video 1 Hacienda La Koya"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
+                <YouTubeFacade videoId="xhkvpKPznlc" title="Video 1 Hacienda La Koya" thumbnail="img/video1.jpg" />
               </div>
               <div className="aspect-video overflow-hidden">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src="https://www.youtube.com/embed/vCG5rDiimPk"
-                  title="Video 2 Hacienda La Koya"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
+                <YouTubeFacade videoId="vCG5rDiimPk" title="Video 2 Hacienda La Koya" thumbnail="img/video2.jpg" />
               </div>
             </div>
             <div className="text-center mt-8">
@@ -305,7 +336,7 @@ function App() {
         <section id="galeria" className="py-20 bg-white">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Galería</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-8">Imágenes de la hacienda</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-8">Imágenes de la hacienda</p>
             <div className="flex justify-center gap-2 mb-8 flex-wrap">
               {categories.map((cat) => (
                 <button
@@ -323,7 +354,13 @@ function App() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {filteredImages.map((image) => (
-                <div key={image.id} className="aspect-square bg-zinc-100 overflow-hidden">
+                <button
+                  key={image.id}
+                  type="button"
+                  onClick={() => setLightboxImage(image)}
+                  aria-label={`Ampliar imagen: ${image.alt}`}
+                  className="aspect-square bg-zinc-100 overflow-hidden block w-full cursor-zoom-in"
+                >
                   <img
                     src={image.src}
                     srcSet={`${image.small} 480w, ${image.src} 1200w`}
@@ -332,7 +369,7 @@ function App() {
                     loading="lazy"
                     className="w-full h-full object-cover hover:scale-105 transition duration-500"
                   />
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -342,13 +379,13 @@ function App() {
         <section id="testimonios" className="py-20 bg-zinc-50">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Testimonios</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Lo que dicen nuestros visitantes</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Lo que dicen nuestros visitantes</p>
             <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
               {testimonials.map((t, i) => (
                 <div key={i} className="bg-white border border-zinc-200 p-6">
                   <FaQuoteLeft className="text-zinc-200 text-2xl mb-4" />
                   <p className="text-zinc-600 text-sm leading-relaxed mb-4">{t.text}</p>
-                  <p className="text-xs uppercase tracking-widest text-zinc-400">— {t.author}</p>
+                  <p className="text-xs uppercase tracking-widest text-zinc-500">— {t.author}</p>
                 </div>
               ))}
             </div>
@@ -359,7 +396,7 @@ function App() {
         <section id="faq" className="py-20 bg-white">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Preguntas Frecuentes</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Resolvemos tus dudas</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Resolvemos tus dudas</p>
             <div className="max-w-2xl mx-auto space-y-3">
               {faqData.map((item, i) => (
                 <FaqItem key={i} q={item.q} a={item.a} />
@@ -372,7 +409,7 @@ function App() {
         <section id="contacto" className="py-20 bg-zinc-50">
           <div className="container mx-auto px-6">
             <h2 className="text-2xl font-light text-zinc-900 text-center mb-2">Contacto</h2>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 text-center mb-12">Estamos para ayudarte</p>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 text-center mb-12">Estamos para ayudarte</p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-4xl mx-auto">
               <div>
                 <p className="text-zinc-600 mb-8 leading-relaxed">
@@ -380,34 +417,34 @@ function App() {
                 </p>
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <FaMapMarkerAlt className="text-zinc-400 mt-0.5 shrink-0" />
+                    <FaMapMarkerAlt className="text-zinc-500 mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-zinc-400 mb-0.5">Dirección</p>
+                      <p className="text-xs uppercase tracking-widest text-zinc-500 mb-0.5">Dirección</p>
                       <p className="text-zinc-700 text-sm">Hacienda La Koya, Bolivia</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <FaWhatsapp className="text-zinc-400 mt-0.5 shrink-0" />
+                    <FaWhatsapp className="text-zinc-500 mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-zinc-400 mb-0.5">WhatsApp</p>
+                      <p className="text-xs uppercase tracking-widest text-zinc-500 mb-0.5">WhatsApp</p>
                       <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="text-zinc-700 text-sm hover:text-zinc-900 transition-colors">
                         +591 63460134
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <FaEnvelope className="text-zinc-400 mt-0.5 shrink-0" />
+                    <FaEnvelope className="text-zinc-500 mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-zinc-400 mb-0.5">Email</p>
+                      <p className="text-xs uppercase tracking-widest text-zinc-500 mb-0.5">Email</p>
                       <a href={`mailto:${EMAIL}`} className="text-zinc-700 text-sm hover:text-zinc-900 transition-colors">
                         {EMAIL}
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <FaClock className="text-zinc-400 mt-0.5 shrink-0" />
+                    <FaClock className="text-zinc-500 mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-zinc-400 mb-0.5">Horario</p>
+                      <p className="text-xs uppercase tracking-widest text-zinc-500 mb-0.5">Horario</p>
                       <p className="text-zinc-700 text-sm">Abierto 24/7</p>
                     </div>
                   </div>
@@ -428,7 +465,7 @@ function App() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="nombre" className="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+                    <label htmlFor="nombre" className="block text-xs uppercase tracking-widest text-zinc-500 mb-1.5">
                       Nombre
                     </label>
                     <input
@@ -445,10 +482,10 @@ function App() {
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors ${formErrors.nombre ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="Tu nombre"
                     />
-                    {formErrors.nombre && <p id="error-nombre" role="alert" className="text-red-500 text-xs mt-1">{formErrors.nombre}</p>}
+                    {formErrors.nombre && <p id="error-nombre" role="alert" className="text-red-600 text-xs mt-1">{formErrors.nombre}</p>}
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+                    <label htmlFor="email" className="block text-xs uppercase tracking-widest text-zinc-500 mb-1.5">
                       Email
                     </label>
                     <input
@@ -466,10 +503,10 @@ function App() {
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors ${formErrors.email ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="tu@email.com"
                     />
-                    {formErrors.email && <p id="error-email" role="alert" className="text-red-500 text-xs mt-1">{formErrors.email}</p>}
+                    {formErrors.email && <p id="error-email" role="alert" className="text-red-600 text-xs mt-1">{formErrors.email}</p>}
                   </div>
                   <div>
-                    <label htmlFor="mensaje" className="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+                    <label htmlFor="mensaje" className="block text-xs uppercase tracking-widest text-zinc-500 mb-1.5">
                       Mensaje
                     </label>
                     <textarea
@@ -485,7 +522,7 @@ function App() {
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors resize-none ${formErrors.mensaje ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="Escribe tu mensaje aquí..."
                     ></textarea>
-                    {formErrors.mensaje && <p id="error-mensaje" role="alert" className="text-red-500 text-xs mt-1">{formErrors.mensaje}</p>}
+                    {formErrors.mensaje && <p id="error-mensaje" role="alert" className="text-red-600 text-xs mt-1">{formErrors.mensaje}</p>}
                   </div>
                   <button
                     type="submit"
@@ -494,7 +531,7 @@ function App() {
                     Enviar por WhatsApp
                   </button>
                   {formStatus === 'success' && (
-                    <p role="status" className="text-green-600 text-sm text-center">
+                    <p role="status" className="text-green-700 text-sm text-center">
                       Abrimos WhatsApp con tu mensaje listo para enviar.{' '}
                       {submittedWaLink && (
                         <a href={submittedWaLink} target="_blank" rel="noopener noreferrer" className="underline font-medium">
@@ -512,13 +549,41 @@ function App() {
 
       <Footer />
 
+      {/* Lightbox de galería */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.alt}
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setLightboxImage(null)}
+            aria-label="Cerrar imagen ampliada"
+            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 text-white text-2xl leading-none flex items-center justify-center hover:bg-white/25 transition-colors"
+          >
+            ×
+          </button>
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.alt}
+            className="max-h-[90vh] w-auto max-w-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
       {/* WhatsApp flotante */}
       <a
         href={WHATSAPP_LINK}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors z-50"
+        style={{ bottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+        className="fixed right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors z-50"
       >
         <FaWhatsapp className="text-2xl" />
       </a>
