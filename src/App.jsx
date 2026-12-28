@@ -45,14 +45,14 @@ const testimonials = [
 ];
 
 const galleryImages = [
-  { id: 1, src: 'img/streetview_large.jpg', alt: 'Hacienda La Koya - Vista principal', category: 'Paisaje' },
-  { id: 2, src: 'img/streetview6_large.jpg', alt: 'Hacienda La Koya - Sexta vista', category: 'Paisaje' },
-  { id: 3, src: 'img/streetview2_large.jpg', alt: 'Hacienda La Koya - Vista alternativa', category: 'Paisaje' },
-  { id: 4, src: 'img/streetview3_large.jpg', alt: 'Hacienda La Koya - Tercera vista', category: 'Naturaleza' },
-  { id: 5, src: 'img/streetview4_large.jpg', alt: 'Hacienda La Koya - Cuarta vista', category: 'Naturaleza' },
-  { id: 6, src: 'img/streetview5_large.jpg', alt: 'Hacienda La Koya - Quinta vista', category: 'Naturaleza' },
-  { id: 7, src: 'img/video1.jpg', alt: 'Hacienda La Koya - Galería video 1', category: 'Actividades' },
-  { id: 8, src: 'img/video2.jpg', alt: 'Hacienda La Koya - Galería video 2', category: 'Actividades' },
+  { id: 1, src: 'img/streetview_large.jpg', small: 'img/streetview_small.jpg', alt: 'Hacienda La Koya - Vista principal', category: 'Paisaje' },
+  { id: 2, src: 'img/streetview6_large.jpg', small: 'img/streetview6_small.jpg', alt: 'Hacienda La Koya - Sexta vista', category: 'Paisaje' },
+  { id: 3, src: 'img/streetview2_large.jpg', small: 'img/streetview2_small.jpg', alt: 'Hacienda La Koya - Vista alternativa', category: 'Paisaje' },
+  { id: 4, src: 'img/streetview3_large.jpg', small: 'img/streetview3_small.jpg', alt: 'Hacienda La Koya - Tercera vista', category: 'Naturaleza' },
+  { id: 5, src: 'img/streetview4_large.jpg', small: 'img/streetview4_small.jpg', alt: 'Hacienda La Koya - Cuarta vista', category: 'Naturaleza' },
+  { id: 6, src: 'img/streetview5_large.jpg', small: 'img/streetview5_small.jpg', alt: 'Hacienda La Koya - Quinta vista', category: 'Naturaleza' },
+  { id: 7, src: 'img/video1.jpg', small: 'img/video1.jpg', alt: 'Hacienda La Koya - Galería video 1', category: 'Actividades' },
+  { id: 8, src: 'img/video2.jpg', small: 'img/video2.jpg', alt: 'Hacienda La Koya - Galería video 2', category: 'Actividades' },
 ];
 
 function FaqItem({ q, a }) {
@@ -84,6 +84,7 @@ function App() {
   const [formData, setFormData] = useState({ nombre: '', email: '', mensaje: '', honeypot: '' });
   const [formErrors, setFormErrors] = useState({});
   const [formStatus, setFormStatus] = useState(null);
+  const [submittedWaLink, setSubmittedWaLink] = useState(null);
 
   const validateForm = () => {
     const errors = {};
@@ -100,12 +101,18 @@ function App() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    if (formData.honeypot) return; // Bot detectado: no enviar ni abrir WhatsApp.
     const errors = validateForm();
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) return;
+    // Sitio estático (GitHub Pages): el mensaje se entrega vía WhatsApp.
+    const text = `Hola Hacienda La Koya, soy ${formData.nombre.trim()} (${formData.email.trim()}).\n\n${formData.mensaje.trim()}`;
+    const waLink = `${WHATSAPP_LINK}?text=${encodeURIComponent(text)}`;
+    setSubmittedWaLink(waLink);
+    window.open(waLink, '_blank', 'noopener,noreferrer');
     setFormStatus('success');
     setFormData({ nombre: '', email: '', mensaje: '', honeypot: '' });
-    setTimeout(() => setFormStatus(null), 5000);
+    setTimeout(() => setFormStatus(null), 15000);
   };
 
   return (
@@ -304,7 +311,7 @@ function App() {
                 <button
                   key={cat}
                   onClick={() => setGalleryFilter(cat)}
-                  className={`px-4 py-1.5 text-xs border transition-colors ${
+                  className={`px-4 py-1.5 min-h-11 inline-flex items-center text-xs border transition-colors ${
                     galleryFilter === cat
                       ? 'bg-zinc-900 text-white border-zinc-900'
                       : 'border-zinc-200 text-zinc-500 hover:border-zinc-400'
@@ -319,6 +326,8 @@ function App() {
                 <div key={image.id} className="aspect-square bg-zinc-100 overflow-hidden">
                   <img
                     src={image.src}
+                    srcSet={`${image.small} 480w, ${image.src} 1200w`}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     alt={image.alt}
                     loading="lazy"
                     className="w-full h-full object-cover hover:scale-105 transition duration-500"
@@ -427,12 +436,16 @@ function App() {
                       id="nombre"
                       name="nombre"
                       required
+                      autoComplete="name"
+                      maxLength={80}
+                      aria-invalid={!!formErrors.nombre}
+                      aria-describedby={formErrors.nombre ? 'error-nombre' : undefined}
                       value={formData.nombre}
                       onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors ${formErrors.nombre ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="Tu nombre"
                     />
-                    {formErrors.nombre && <p className="text-red-500 text-xs mt-1">{formErrors.nombre}</p>}
+                    {formErrors.nombre && <p id="error-nombre" role="alert" className="text-red-500 text-xs mt-1">{formErrors.nombre}</p>}
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
@@ -443,12 +456,17 @@ function App() {
                       id="email"
                       name="email"
                       required
+                      inputMode="email"
+                      autoComplete="email"
+                      maxLength={120}
+                      aria-invalid={!!formErrors.email}
+                      aria-describedby={formErrors.email ? 'error-email' : undefined}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors ${formErrors.email ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="tu@email.com"
                     />
-                    {formErrors.email && <p className="text-red-500 text-xs mt-1">{formErrors.email}</p>}
+                    {formErrors.email && <p id="error-email" role="alert" className="text-red-500 text-xs mt-1">{formErrors.email}</p>}
                   </div>
                   <div>
                     <label htmlFor="mensaje" className="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
@@ -459,21 +477,31 @@ function App() {
                       name="mensaje"
                       rows="4"
                       required
+                      maxLength={1000}
+                      aria-invalid={!!formErrors.mensaje}
+                      aria-describedby={formErrors.mensaje ? 'error-mensaje' : undefined}
                       value={formData.mensaje}
                       onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
                       className={`w-full px-4 py-2.5 border bg-white text-zinc-800 text-sm focus:outline-none focus:border-zinc-500 transition-colors resize-none ${formErrors.mensaje ? 'border-red-400' : 'border-zinc-200'}`}
                       placeholder="Escribe tu mensaje aquí..."
                     ></textarea>
-                    {formErrors.mensaje && <p className="text-red-500 text-xs mt-1">{formErrors.mensaje}</p>}
+                    {formErrors.mensaje && <p id="error-mensaje" role="alert" className="text-red-500 text-xs mt-1">{formErrors.mensaje}</p>}
                   </div>
                   <button
                     type="submit"
                     className="w-full bg-zinc-900 text-white py-3 text-sm tracking-wide hover:bg-zinc-700 transition-colors"
                   >
-                    Enviar Mensaje
+                    Enviar por WhatsApp
                   </button>
                   {formStatus === 'success' && (
-                    <p className="text-green-600 text-sm text-center">¡Mensaje enviado correctamente!</p>
+                    <p role="status" className="text-green-600 text-sm text-center">
+                      Abrimos WhatsApp con tu mensaje listo para enviar.{' '}
+                      {submittedWaLink && (
+                        <a href={submittedWaLink} target="_blank" rel="noopener noreferrer" className="underline font-medium">
+                          Si no se abrió, tócalo aquí
+                        </a>
+                      )}
+                    </p>
                   )}
                 </form>
               </div>

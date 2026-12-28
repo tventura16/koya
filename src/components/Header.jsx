@@ -43,7 +43,7 @@ const Header = () => {
           ))}
         </nav>
         <button
-          className="md:hidden text-zinc-500 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 rounded"
+          className="md:hidden w-11 h-11 shrink-0 inline-flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 rounded"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="menu-movil"
