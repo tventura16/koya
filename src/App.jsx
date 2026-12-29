@@ -219,7 +219,7 @@ function App() {
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/40 to-stone-950/10"></div>
           <div className="relative w-full max-w-6xl mx-auto px-6 pb-16 md:pb-24">
             <p className="text-xs uppercase tracking-[0.2em] text-stone-200 mb-4">Bolivia · Desde 1984</p>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-light tracking-tight mb-5">Hacienda La Koya</h1>
+            <h1 className="text-[length:clamp(1.875rem,9.4vw,2.25rem)] sm:text-5xl md:text-7xl font-light tracking-tight mb-5">Hacienda La Koya</h1>
             <p className="max-w-md text-lg font-light text-stone-200 mb-8">
               Un refugio de paz y naturaleza en el corazón de Bolivia.
             </p>
