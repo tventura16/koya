@@ -6,44 +6,31 @@ const EMAIL = 'benturaduque2017@gmail.com';
 
 const Footer = () => {
   return (
-    <footer className="bg-zinc-900 text-zinc-400 py-12 mt-0">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-zinc-800">
+    <footer className="bg-stone-900 text-stone-400 py-12 mt-0">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-stone-800">
           <div>
-            <p className="text-zinc-100 font-semibold mb-2">Hacienda La Koya</p>
+            <p className="text-stone-100 font-semibold mb-2">Hacienda La Koya</p>
             <p className="text-sm">Un lugar mágico en el corazón de Bolivia.</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-4">Secciones</p>
-            <ul className="text-sm">
-              <li><a href="#inicio" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Inicio</a></li>
-              <li><a href="#historia" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Historia</a></li>
-              <li><a href="#gastronomia" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Gastronomía</a></li>
-              <li><a href="#ubicacion" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Ubicación</a></li>
-              <li><a href="#videos" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Videos</a></li>
-              <li><a href="#galeria" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">Galería</a></li>
-              <li><a href="#faq" className="inline-flex items-center min-h-11 hover:text-zinc-100 transition-colors">FAQ</a></li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-4">Contacto</p>
-            <div className="flex space-x-2 text-xl">
-              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-zinc-100 transition-colors" aria-label="WhatsApp">
+            <div className="flex gap-2 text-xl -ml-3 md:ml-0">
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-stone-100 transition-colors" aria-label="WhatsApp">
                 <FaWhatsapp />
               </a>
-              <a href="https://www.tiktok.com/@quesero68" target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-zinc-100 transition-colors" aria-label="TikTok">
+              <a href="https://www.tiktok.com/@quesero68" target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-stone-100 transition-colors" aria-label="TikTok">
                 <FaTiktok />
               </a>
-              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-zinc-100 transition-colors" aria-label="YouTube">
+              <a href="https://www.youtube.com/channel/UC08v_sQqE93hU_xYfoLBb_A" target="_blank" rel="noopener noreferrer" className="w-11 h-11 inline-flex items-center justify-center hover:text-stone-100 transition-colors" aria-label="YouTube">
                 <FaYoutube />
               </a>
-              <a href={`mailto:${EMAIL}`} className="w-11 h-11 inline-flex items-center justify-center hover:text-zinc-100 transition-colors" aria-label="Email">
+              <a href={`mailto:${EMAIL}`} className="w-11 h-11 inline-flex items-center justify-center hover:text-stone-100 transition-colors" aria-label="Email">
                 <FaEnvelope />
               </a>
             </div>
           </div>
         </div>
-        <p className="text-center text-xs text-zinc-400 mt-8">
+        <p className="text-center text-xs text-stone-400 mt-8">
           © {new Date().getFullYear()} Hacienda La Koya · Bolivia
         </p>
       </div>

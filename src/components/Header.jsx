@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
 const navLinks = [
-  { href: '#inicio', label: 'Inicio' },
   { href: '#historia', label: 'Historia' },
   { href: '#gastronomia', label: 'Gastronomía' },
-  { href: '#ubicacion', label: 'Ubicación' },
   { href: '#galeria', label: 'Galería' },
   { href: '#videos', label: 'Videos' },
-  { href: '#testimonios', label: 'Testimonios' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#ubicacion', label: 'Ubicación' },
   { href: '#contacto', label: 'Contacto' },
 ];
 
@@ -30,24 +27,24 @@ const Header = () => {
   }, [open]);
 
   return (
-    <header className="bg-white border-b border-zinc-200 sticky top-0 z-50">
-      <div className="container mx-auto px-6 h-16 flex justify-between items-center">
-        <a href="#inicio" className="text-zinc-900 font-semibold tracking-wide text-lg focus:outline-none focus:underline">
+    <header className="sticky top-0 z-50 border-b border-stone-200/70 bg-white/90 backdrop-blur">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
+        <a href="#inicio" className="text-stone-900 font-medium tracking-tight text-lg focus:outline-none focus:underline">
           Hacienda La Koya
         </a>
-        <nav className="hidden lg:flex space-x-5" aria-label="Navegación principal">
+        <nav className="hidden md:flex items-center gap-7" aria-label="Navegación principal">
           {navLinks.map(({ href, label }) => (
             <a
               key={href}
               href={href}
-              className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors focus:outline-none focus:underline"
+              className="text-sm text-stone-600 hover:text-stone-900 transition-colors focus-visible:underline underline-offset-8"
             >
               {label}
             </a>
           ))}
         </nav>
         <button
-          className="lg:hidden w-11 h-11 shrink-0 inline-flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 rounded"
+          className="md:hidden w-11 h-11 shrink-0 inline-flex flex-col items-center justify-center text-stone-500 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2 rounded"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="menu-movil"
@@ -60,7 +57,7 @@ const Header = () => {
       </div>
       <nav
         id="menu-movil"
-        className={`lg:hidden border-t border-zinc-100 bg-white transition-all duration-300 ${open ? 'block' : 'hidden'}`}
+        className={`md:hidden border-t border-stone-100 bg-white transition-all duration-300 ${open ? 'block' : 'hidden'}`}
         aria-label="Navegación móvil"
       >
         {navLinks.map(({ href, label }) => (
@@ -68,7 +65,7 @@ const Header = () => {
             key={href}
             href={href}
             onClick={() => setOpen(false)}
-            className="block px-6 py-3 text-sm text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition-colors focus:outline-none focus:underline"
+            className="block px-6 py-3 text-sm text-stone-600 hover:text-stone-900 hover:bg-stone-50 transition-colors focus:outline-none focus:underline"
           >
             {label}
           </a>

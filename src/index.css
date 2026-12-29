@@ -4,6 +4,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Alto del header sticky: las anclas no quedan tapadas. */
+  scroll-padding-top: 4rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
