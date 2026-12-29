@@ -29,7 +29,7 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200/70 bg-white/90 backdrop-blur">
       <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
-        <a href="#inicio" className="text-stone-900 font-medium tracking-tight text-lg focus:outline-none focus:underline">
+        <a href="#inicio" className="inline-flex items-center min-h-11 text-stone-900 font-medium tracking-tight text-lg focus:outline-none focus:underline">
           Hacienda La Koya
         </a>
         <nav className="hidden md:flex items-center gap-7" aria-label="Navegación principal">

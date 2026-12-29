@@ -219,7 +219,7 @@ function App() {
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/40 to-stone-950/10"></div>
           <div className="relative w-full max-w-6xl mx-auto px-6 pb-16 md:pb-24">
             <p className="text-xs uppercase tracking-[0.2em] text-stone-200 mb-4">Bolivia · Desde 1984</p>
-            <h1 className="text-5xl md:text-7xl font-light tracking-tight mb-5">Hacienda La Koya</h1>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-light tracking-tight mb-5">Hacienda La Koya</h1>
             <p className="max-w-md text-lg font-light text-stone-200 mb-8">
               Un refugio de paz y naturaleza en el corazón de Bolivia.
             </p>
@@ -556,9 +556,9 @@ function App() {
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
         style={{ bottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
-        className="fixed right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors z-50"
+        className="fixed right-4 sm:right-6 bg-green-500 text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors z-50"
       >
-        <FaWhatsapp className="text-2xl" />
+        <FaWhatsapp className="text-xl sm:text-2xl" />
       </a>
     </div>
   );
